@@ -241,8 +241,9 @@
       cmdInput.disabled = true;
 
       function displayNext(index = 0) {
-        if (index < messages.length) {
-
+        if (index < messages.length) {         
+          const [message, colour] = messages[index];
+          
           // Trigger confetti when the birthday line appears
           if (message.includes("HAPPY BIRTHDAY")) {
             const end = Date.now() + 2000; // lasts 2 seconds
@@ -253,7 +254,6 @@
             }());
           }
           
-          const [message, colour] = messages[index];
           typeText(message, colour, 0, () => {
             setTimeout(() => {
               displayNext(index + 1);
